@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Captioning</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #f7f7f7 50%, #e9ecef 50%); /* Added gradient */
+            color: #2c3e50; /* Darker text for better readability */
+        }
+
+        .navbar {
+            background-color: #2c3e50; /* Classy dark blue for the navbar */
+            padding: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .navbar-brand {
+            color: #ffffff;
+            font-size: 1.5em;
+        }
+
+        .navbar-brand:hover {
+            color: #3498db; /* Soft transition hover */
+        }
+
+        .navbar-nav .nav-link {
+            color: #ecf0f1;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #3498db;
+        }
+
+        .heading {
+            font-size: 3.5em;
+            font-weight: 700;
+            color: #2c3e50;
+            text-align: center;
+            margin-top: 30px;
+            animation: fadeInDown 1s ease-in-out; /* Animation for heading */
+        }
+
+        .container {
+            max-width: 900px;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .container:hover {
+            transform: translateY(-10px); /* Interactive hover effect */
+        }
+
+        .form-inline {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .form-control {
+            width: 70%;
+            border-radius: 10px;
+            padding: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 5px #3498db;
+        }
+
+        .btn-primary {
+            margin-left: 15px;
+            padding: 10px 25px;
+            background-color: #3498db;
+            border-radius: 8px;
+            border: none;
+            font-size: 1.2em;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #2c3e50;
+        }
+
+        .generated-caption {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .generated-caption b {
+            color: #3498db;
+            font-size: 1.8em;
+        }
+
+        .text-center button {
+            font-size: 1.1em;
+        }
+
+        .btn-success {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        /* Image section with hover effects */
+        .gallery {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+        }
+
+        .gallery img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #777;
+            background-color: #2c3e50; /* Darker footer */
+            padding: 20px;
+            color: #ecf0f1;
+            font-size: 0.9em;
+        }
+
+        footer a {
+            color: #ffffff;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #3498db;
+        }
+
+        /* Keyframe animations */
+        @keyframes fadeInDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="#">Image Captioning</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item active">
+                    <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Body Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h1 class="heading">Image Captioning</h1>
+                <p class="text-center">Upload an image to automatically generate a descriptive caption</p>
+
+                <form class="form-inline" method="POST" action="/" enctype="multipart/form-data">
+                    <input class="form-control" type="file" name="userfile" required>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+
+                {% if your_result %}
+                <!-- Display Generated Caption -->
+                <div class="generated-caption">
+                    <p><b>{{ your_result['caption'] }}</b></p>
+                </div>
+
+                <!-- Read Caption Button -->
+                <div class="text-center">
+                    <button id="read-caption" class="btn btn-success">Read Caption Aloud</button>
+                </div>
+                {% endif %}
+
+                <!-- Interactive Image Gallery -->
+                <div class="gallery">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_LS0OhL8Ye7DXNEwZBPUx31zjfnDiN5ey5w&s" alt="Image 1">
+                    <img src="https://www.scaler.com/topics/images/image-caption-generator_thumbnail.webp" alt="Image 2">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTz90Uo9UvZ_pIqgzD4bkJQpXoMRYBe7u9boA&s" alt="Image 3">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2024 Image Captioning System | <a href="#">Privacy Policy</a>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const readCaptionButton = document.getElementById('read-caption');
+            const captionText = "{{ your_result['caption'] if your_result else '' }}";
+
+            if (readCaptionButton && captionText) {
+                readCaptionButton.addEventListener('click', () => {
+                    const utterance = new SpeechSynthesisUtterance(captionText);
+                    utterance.lang = 'en-US';
+                    window.speechSynthesis.speak(utterance);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
